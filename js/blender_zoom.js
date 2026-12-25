@@ -78,5 +78,5 @@ function patchCanvas(canvas, el) {
     window.addEventListener("pointermove", onPointerMove, true);
     window.addEventListener("pointerup", onPointerUp, true);
 
-    console.log("[BlenderZoom] активирован: Ctrl + средняя кнопка мыши + движение = зум");
+    console.log("[BlenderZoom] activated: Ctrl + middle mouse button + drag = zoom");
 }

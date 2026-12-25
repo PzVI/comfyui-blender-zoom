@@ -1,64 +1,64 @@
 # ComfyUI-BlenderZoom 🔍
 
-Зум холста в [ComfyUI](https://github.com/comfyanonymous/ComfyUI) **как в Blender**:  
-удерживайте `Ctrl` + зажатую **среднюю кнопку мыши** и двигайте мышью — холст приближается/отдаляется относительно курсора.
+Zoom the ComfyUI canvas **like in Blender**:  
+hold `Ctrl` + the **middle mouse button** and move the mouse — the canvas zooms smoothly toward your cursor.
 
-> Работает на ComfyUI 0.50+ (новый фронтенд @comfyorg/litegraph) и совместим со старыми версиями.
+> Works with ComfyUI 0.50+ (the new @comfyorg/litegraph frontend) and is compatible with older versions.
 
-## ✨ Возможности
+## ✨ Features
 
-- **Ctrl + средняя кнопка мыши + движение** — плавный экспоненциальный зум к курсору (точка под мышью остаётся на месте), как в Blender;
-- Движение вверх — приближение, вниз — отдаление;
-- Не конфликтует с обычным панорамированием (средняя кнопка без Ctrl) и выделением узлов;
-- Чистое JS-расширение: **не добавляет узлов**, не трогает workflow, ставится за секунду.
+- **Ctrl + middle mouse button + drag** — smooth exponential zoom anchored at the cursor (the point under the mouse stays in place), just like Blender;
+- Move up to zoom in, down to zoom out;
+- No conflict with the default pan (middle button without Ctrl) or node selection;
+- Pure JS extension: **adds no nodes**, doesn't touch your workflows, installs in seconds.
 
-## 📦 Установка
+## 📦 Installation
 
-### Через ComfyUI Manager
-Найдите `ComfyUI-BlenderZoom` в менеджере и установите (после обновления индекса).
+### Via ComfyUI Manager
+Search for `ComfyUI-BlenderZoom` in the Manager and install (after the index is updated).
 
-### Вручную
+### Manually
 ```bash
 cd ComfyUI/custom_nodes
 git clone https://github.com/PzVI/ComfyUI-BlenderZoom.git
 ```
 
-Затем **полностью перезапустите ComfyUI** и обновите страницу в браузере (`Ctrl+Shift+R`).
+Then **fully restart ComfyUI** and hard-refresh the browser page (`Ctrl+Shift+R`).
 
-## 🎮 Использование
+## 🎮 Usage
 
-| Действие | Горячие клавиши |
+| Action | Shortcut |
 |---|---|
-| **Зум к курсору** | `Ctrl` + зажатая средняя кнопка мыши + движение мыши (вверх ≈ приближение) |
-| Панорамирование | средняя кнопка мыши (штатно) |
-| Зум колесом | колесо мыши (штатно) |
+| **Zoom toward cursor** | `Ctrl` + hold middle mouse button + move mouse (up ≈ zoom in) |
+| Pan | middle mouse button (default) |
+| Wheel zoom | mouse wheel (default) |
 
-При активации зума курсор меняется на «лупу», а в консоли браузера (F12) появляется сообщение:
-`[BlenderZoom] активирован: Ctrl + средняя кнопка мыши + движение = зум`
+While zooming, the cursor changes to a magnifier, and this message appears in the browser console (F12):
+`[BlenderZoom] activated: Ctrl + middle mouse button + drag = zoom`
 
-## ⚙️ Настройки
+## ⚙️ Configuration
 
-Параметры — в начале файла `js/blender_zoom.js`:
+Options are at the top of `js/blender_zoom.js`:
 
 ```js
-const ZOOM_SPEED = 0.004; // скорость зума (больше = быстрее)
-const POLL_MS    = 250;   // интервал поиска canvas при старте
-const MAX_WAIT   = 60000; // таймаут ожидания canvas, мс
+const ZOOM_SPEED = 0.004; // zoom speed (higher = faster)
+const POLL_MS    = 250;   // canvas lookup interval on startup
+const MAX_WAIT   = 60000; // canvas wait timeout in ms
 ```
 
-## 🔧 Как это работает
+## 🔧 How it works
 
-В новом фронтенде ComfyUI litegraph навешивает обработчики `pointerdown` **раньше** сторонних расширений, поэтому обычный слушатель событий не может перехватить среднюю кнопку — панорамирование стартует первым. Расширение подменяет собственный колбэк litegraph (`canvas._mousedown_callback`): при `Ctrl + средней кнопке` событие гасится до обработки litegraph, а зум выполняется штатным методом `ds.changeDeltaScale()` относительно позиции курсора.
+In the new ComfyUI frontend, litegraph attaches its `pointerdown` handlers **before** third-party extensions load, so a regular event listener can't intercept the middle button — panning starts first. This extension swaps out litegraph's own callback (`canvas._mousedown_callback`): on `Ctrl + middle button` the event is consumed before litegraph processes it, and zooming is done with the built-in `ds.changeDeltaScale()` method anchored at the cursor position.
 
-## 📋 Требования
+## 📋 Requirements
 
-- ComfyUI 0.50+ (проверено на frontend 1.62.x)
-- Никаких Python-зависимостей
+- ComfyUI 0.50+ (tested on frontend 1.62.x)
+- No Python dependencies
 
-## 📄 Лицензия
+## 📄 License
 
 [MIT](LICENSE)
 
 ---
 
-Если расширение полезно — будет рад ⭐ репозиторию: [github.com/PzVI/ComfyUI-BlenderZoom](https://github.com/PzVI/ComfyUI-BlenderZoom)
+If you find this extension useful, a ⭐ for the repo is appreciated: [github.com/PzVI/ComfyUI-BlenderZoom](https://github.com/PzVI/ComfyUI-BlenderZoom)
